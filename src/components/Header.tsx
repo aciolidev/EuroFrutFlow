@@ -12,7 +12,7 @@ export default function Header() {
     <header className="${jakarta.className} flex justify-between items-center w-full h-[130px] pl-[38px] pr-[53px] bg-white text-[#14261C]">
     {/*Create a div for the logo*/}
       <div className="flex-1">
-        <img src="/images/logo-eurofrutflow.png" alt="Logo Eurofrut" className="h-[83px] w-auto" />
+        <img src="/images/logo-eurofrutflow.svg" alt="Logo Eurofrut Grupo" className="h-[83px] w-auto" />
       </div>
     {/*Create a nav element with links to different sections of the page*/}
       <nav className="flex gap-[58px] text-[25px] font-medium leading-[36px]">
@@ -35,5 +35,6 @@ export default function Header() {
         </div>
       </div>
     </header>
+    
   );
 }

@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "EuroFrut",
+  title: "Grupo EuroFrut",
   description: "Do Vale do São Francisco para o mundo.",
 };
 
