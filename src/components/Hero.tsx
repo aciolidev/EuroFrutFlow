@@ -121,14 +121,13 @@ export default function Hero() {
 </div>
 </div>
 
-{/* Scroll indicator: a mouse icon at the bottom center of the section.
+{/* Scroll indicator: a mouse icon at the bottom of the section.
     "absolute bottom-[32px]" places it near the bottom edge.
     "left-1/2 -translate-x-1/2" centers it horizontally:
     left-1/2 moves its left edge to the middle,
     -translate-x-1/2 pulls it back by half of its own width.
     It is also a link to the next section. */}
-<a
-  href="#o-grupo"
+<div
   className="absolute bottom-[32px] left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 text-white/70"
 >
   {/* Mouse body: a tall, narrow box with fully rounded corners */}
@@ -137,7 +136,7 @@ export default function Hero() {
     <span className="w-1 h-2 rounded-full bg-white animate-bounce"></span>
   </span>
   <span className="text-[12px] tracking-[2px]">ROLE PARA EXPLORAR</span>
-</a>
+</div>
 
 </section>
   );
