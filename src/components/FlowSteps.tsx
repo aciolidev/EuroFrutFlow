@@ -18,7 +18,7 @@ const etapas = [
 
 export default function FlowSteps() {
   return (
-    <div className={`${jakarta.className} flex justify-center gap-[100px] py-16`}>
+    <div className={`${jakarta.className} flex justify-center gap-[100px] pt-20 pb-0`}>
       {etapas.map((etapa, index) => (
         <motion.div
           key={etapa.numero}

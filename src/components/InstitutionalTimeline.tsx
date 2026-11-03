@@ -33,7 +33,7 @@ const historia = [
 
 export default function InstitutionalTimeline() {
   return (
-    <section className="bg-white py-32 px-6 md:px-20">
+    <section className=" py-32 px-6 md:px-20">
       <div className="max-w-[1320px] mx-auto">
 
         {/* Cabeçalho */}
