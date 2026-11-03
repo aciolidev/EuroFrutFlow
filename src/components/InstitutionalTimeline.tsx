@@ -33,8 +33,8 @@ const historia = [
 
 export default function InstitutionalTimeline() {
   return (
-    <section className="bg-white py-24 px-6">
-      <div className="max-w-[760px] mx-auto">
+    <section className="bg-white py-32 px-6 md:px-20">
+      <div className="max-w-[1320px] mx-auto">
 
         {/* Cabeçalho */}
         <motion.div
@@ -42,17 +42,17 @@ export default function InstitutionalTimeline() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-14"
+          className="text-center mb-24"
         >
-          <span className="text-[#16805B] font-bold text-[14px] tracking-[1.4px]">
+          <span className="text-[#16805B] font-bold text-[16px] tracking-[1.8px]">
             TRAJETÓRIA INSTITUCIONAL
           </span>
 
-          <h2 className="text-[#172033] font-bold text-[38px] leading-tight tracking-[-1.2px] mt-2">
+          <h2 className="text-[#172033] font-bold text-[48px] md:text-[54px] leading-tight tracking-[-1.8px] mt-4">
             Do campo ao seu negócio.
           </h2>
 
-          <p className="text-[#758197] text-[16px] leading-[25px] mt-3 max-w-[650px] mx-auto">
+          <p className="text-[#758197] text-[19px] md:text-[20px] leading-[32px] mt-6 max-w-[1000px] mx-auto">
             O Grupo EuroFrut consolidou mais de duas décadas de expertise em
             cadeia de suprimentos agrícolas, alinhando produtores certificados
             à demanda exigente do grande varejo.
@@ -60,16 +60,16 @@ export default function InstitutionalTimeline() {
         </motion.div>
 
         {/* Linha do tempo */}
-        <div className="relative pl-[36px] max-w-[650px] mx-auto">
+        <div className="relative pl-[58px] max-w-[1000px] mx-auto">
 
           {/* Linha vertical */}
-          <div className="absolute left-[5px] top-[5px] bottom-[8px] w-[1px] bg-[#DCE3EA]" />
+          <div className="absolute left-[7px] top-[5px] bottom-[8px] w-[2px] bg-[#DCE3EA]" />
 
-          <div className="flex flex-col gap-[30px]">
+          <div className="flex flex-col gap-[54px]">
             {historia.map((item, index) => (
               <motion.div
                 key={item.ano}
-                initial={{ opacity: 0, x: 15 }}
+                initial={{ opacity: 0, x: 20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.5, delay: index * 0.12 }}
@@ -77,7 +77,7 @@ export default function InstitutionalTimeline() {
               >
                 {/* Marcador */}
                 <div
-                  className={`absolute -left-[36px] top-[4px] w-[12px] h-[12px] rounded-full border-2 border-white ${
+                  className={`absolute -left-[58px] top-[6px] w-[16px] h-[16px] rounded-full border-2 border-white ${
                     item.destaque
                       ? "bg-[#168B4B] shadow-[0_0_0_1px_#168B4B]"
                       : index === 0
@@ -88,7 +88,7 @@ export default function InstitutionalTimeline() {
 
                 {/* Conteúdo */}
                 <span
-                  className={`block text-[13px] font-bold mb-[5px] ${
+                  className={`block text-[17px] font-bold mb-[9px] ${
                     item.destaque
                       ? "text-[#E45C35]"
                       : "text-[#526078]"
@@ -97,11 +97,11 @@ export default function InstitutionalTimeline() {
                   {item.ano}
                 </span>
 
-                <h3 className="text-[#202B3C] font-bold text-[15px] leading-[21px]">
+                <h3 className="text-[#202B3C] font-bold text-[21px] leading-[30px]">
                   {item.titulo}
                 </h3>
 
-                <p className="text-[#8290A5] text-[14px] leading-[22px] mt-[5px] max-w-[580px]">
+                <p className="text-[#8290A5] text-[18px] leading-[30px] mt-[9px] max-w-[900px]">
                   {item.descricao}
                 </p>
               </motion.div>
