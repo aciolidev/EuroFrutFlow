@@ -3,6 +3,7 @@ import Hero from "@/components/Hero";
 import FlowSteps from "@/components/FlowSteps";
 import InstitutionalTimeline from "@/components/InstitutionalTimeline";
 import FruitCatalog from "@/components/FruitCatalog";
+import ExportSection from "@/components/ExportSection";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <FlowSteps />
       <InstitutionalTimeline />
       <FruitCatalog />
+      <ExportSection />
     </main>
   );
 }
