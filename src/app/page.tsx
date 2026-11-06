@@ -5,6 +5,8 @@ import InstitutionalTimeline from "@/components/InstitutionalTimeline";
 import OperationalStandard from "@/components/OperationalStandard";
 import FruitCatalog from "@/components/FruitCatalog";
 import ExportSection from "@/components/ExportSection";
+import GlobalPresence from "@/components/GlobalPresence";
+import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -16,6 +18,8 @@ export default function Home() {
       <OperationalStandard />
       <FruitCatalog />
       <ExportSection />
+      <GlobalPresence />
+      <Footer />
     </main>
   );
 }
