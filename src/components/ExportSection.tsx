@@ -31,17 +31,17 @@ export default function ExportSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="mx-auto mb-14 max-w-5xl text-center md:mb-16"
+            className="mx-auto mb-14 max-w-[1260px] text-center md:mb-16"
           >
-            <span className="inline-flex rounded-full border border-white/10 bg-white/10 px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#7BD6A3]">
+            <span className="inline-flex rounded-full border border-white/10 bg-white/10 px-5 py-2 font-medium uppercase tracking-[0.16em] text-[#7BD6A3] text-sm md:text-base">
               {t.export.badge}
             </span>
 
-            {/* Title in two lines (<br /> forces the line break) */}
-            <h2 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl lg:text-[56px]">
-              {t.export.titleLine1}
-              <br />
-              {t.export.titleLine2}
+            {/* Title on one line from 1024px. The size follows the screen width
+                (4.5vw, at most 64px) so the whole sentence always fits;
+                on phones and tablets it wraps naturally */}
+            <h2 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight md:text-5xl lg:text-[min(4.5vw,64px)]">
+              {t.export.titleLine1} {t.export.titleLine2}
             </h2>
           </motion.div>
 
@@ -61,14 +61,14 @@ export default function ExportSection() {
                 <img
                   src="/favicon.ico"
                   alt="" // decorative: "EUROFRUT GRUPO" is written right next to it
-                  className="h-8 w-8 object-contain"
+                  className="h-9 w-9 object-contain md:h-11 md:w-11"
                 />
 
                 <div className="leading-none">
-                  <p className="text-base font-bold tracking-wide text-[#8CCB91]">
+                  <p className="text-lg font-bold tracking-wide text-[#8CCB91] md:text-xl">
                     EUROFRUT
                   </p>
-                  <p className="mt-1.5 text-[10px] tracking-[0.2em] text-white/70">
+                  <p className="mt-1.5 text-[11px] tracking-[0.2em] text-white/70 md:text-xs">
                     {t.export.group}
                   </p>
                 </div>
@@ -76,7 +76,7 @@ export default function ExportSection() {
 
               {/* Export crops: orange label + light green pills (wrap to new lines when needed) */}
               <div className="mb-9">
-                <p className="mb-4 text-xs font-bold uppercase tracking-[0.15em] text-[#F47732]">
+                <p className="mb-4 text-sm font-bold uppercase tracking-[0.15em] text-[#F47732] md:text-base">
                   {t.export.culturesLabel}
                 </p>
 
@@ -84,7 +84,7 @@ export default function ExportSection() {
                   {t.export.cultures.map((culture) => (
                     <span
                       key={culture}
-                      className="rounded-full bg-[#C8E9B9] px-4 py-2 text-xs font-bold tracking-wide text-[#244A32]"
+                      className="rounded-full bg-[#C8E9B9] px-4 py-2 text-sm font-bold tracking-wide text-[#244A32] md:px-5 md:text-base"
                     >
                       {culture}
                     </span>
@@ -96,16 +96,16 @@ export default function ExportSection() {
               <div className="mb-10 space-y-6">
                 {t.export.steps.map((step, index) => (
                   <div key={step.title} className="flex gap-4">
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#F15A24] text-lg font-semibold text-white">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#F15A24] text-xl font-semibold text-white md:h-14 md:w-14 md:text-2xl">
                       {stepIcons[index]}
                     </div>
 
                     <div className="pt-0.5">
-                      <p className="mb-1.5 text-sm font-bold text-[#F47732] md:text-base">
+                      <p className="mb-1.5 text-lg font-bold text-[#F47732] md:text-xl">
                         {step.title}
                       </p>
 
-                      <p className="max-w-lg text-[13px] leading-relaxed text-white/70 md:text-sm">
+                      <p className="max-w-xl text-base leading-relaxed text-white/70 md:text-lg">
                         {step.description}
                       </p>
                     </div>
@@ -114,26 +114,29 @@ export default function ExportSection() {
               </div>
 
               {/* Advantages: 4 light cards with a green check (1 column on phones, 2 from 640px).
+                  Top row: green check + title, side by side and vertically centered.
+                  Below: the description using the full width of the card
+                  (so it does not get squeezed into a narrow column next to the check).
                   mt-auto pushes them to the bottom of the column; they rise 4px on hover */}
               <div className="mt-auto grid grid-cols-1 gap-3 sm:grid-cols-2">
                 {t.export.advantages.map((item) => (
                   <div
                     key={item.title}
-                    className="flex gap-3 rounded-xl bg-[#F5F6F0] p-4 text-[#1D3528] transition-transform duration-300 hover:-translate-y-1"
+                    className="rounded-xl bg-[#F5F6F0] p-5 text-[#1D3528] transition-transform duration-300 hover:-translate-y-1"
                   >
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#6C9E2E] text-sm font-bold text-white">
-                      ✓
-                    </span>
+                    <div className="flex items-center gap-3">
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-[#6C9E2E] text-sm font-bold text-white md:h-8 md:w-8 md:text-base">
+                        ✓
+                      </span>
 
-                    <div>
-                      <p className="text-xs font-bold md:text-sm">
+                      <p className="text-base font-bold leading-snug md:text-lg">
                         {item.title}
                       </p>
-
-                      <p className="mt-1.5 text-[11px] leading-relaxed text-[#657166] md:text-xs">
-                        {item.description}
-                      </p>
                     </div>
+
+                    <p className="mt-3 text-sm leading-relaxed text-[#657166] md:text-base">
+                      {item.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -149,11 +152,11 @@ export default function ExportSection() {
             >
               {/* Indicators: "Atacado Nacional" and "Exportação Ativa" (with an orange dot) side by side */}
               <div className="mb-7 grid grid-cols-2 gap-2 rounded-xl bg-[#0B2117] p-2">
-                <div className="flex items-center justify-center rounded-lg bg-white/5 px-3 py-4 text-center text-xs text-white/70 md:text-sm">
+                <div className="flex items-center justify-center rounded-lg bg-white/5 px-3 py-4 text-center text-base text-white/70 md:text-lg">
                   {t.export.domesticWholesale}
                 </div>
 
-                <div className="flex items-center justify-center gap-2 rounded-lg bg-[#285B3D] px-3 py-4 text-center text-xs font-semibold text-white md:text-sm">
+                <div className="flex items-center justify-center gap-2 rounded-lg bg-[#285B3D] px-3 py-4 text-center text-base font-semibold text-white md:text-lg">
                   <span className="h-2 w-2 rounded-full bg-[#F9A33B]" />
                   {t.export.activeExport}
                 </div>
@@ -176,24 +179,24 @@ export default function ExportSection() {
 
                 {/* Tags over the photo (top-left corner) */}
                 <div className="absolute left-4 top-4 flex flex-wrap gap-2">
-                  <span className="rounded-full border border-[#477653] bg-[#123D29] px-4 py-2 text-[10px] font-bold tracking-wide text-[#E1F0DC] shadow-lg md:text-xs">
+                  <span className="rounded-full border border-[#477653] bg-[#123D29] px-4 py-2 text-sm font-bold tracking-wide text-[#E1F0DC] shadow-lg md:text-base">
                     {t.export.coldChain}
                   </span>
 
-                  <span className="rounded-full border border-[#477653] bg-[#123D29] px-4 py-2 text-[10px] font-semibold text-white shadow-lg md:text-xs">
+                  <span className="rounded-full border border-[#477653] bg-[#123D29] px-4 py-2 text-sm font-semibold text-white shadow-lg md:text-base">
                     {t.export.regularRoutes}
                   </span>
                 </div>
 
                 {/* Season badge (top-right corner) */}
-                <span className="absolute right-4 top-4 rounded-md bg-[#F39A2F] px-3 py-1.5 text-[9px] font-bold tracking-wide text-[#44280C] md:text-[10px]">
+                <span className="absolute right-4 top-4 rounded-md bg-[#F39A2F] px-3 py-1.5 text-sm font-bold tracking-wide text-[#44280C] md:text-base">
                   {t.export.season}
                 </span>
               </div>
 
               {/* Crops approved for foreign trade: 3 cards (stacked on phones, side by side from 640px) */}
               <div className="mt-5">
-                <h3 className="mb-5 text-center text-sm font-bold uppercase tracking-wide text-[#D0DDCE] md:text-base">
+                <h3 className="mb-5 text-center text-lg font-bold uppercase tracking-wide text-[#D0DDCE] md:text-xl">
                   {t.export.certifiedTitle}
                 </h3>
 
@@ -206,19 +209,19 @@ export default function ExportSection() {
                       {/* Product name, grade, packaging and (pushed to the bottom with mt-auto)
                           the certification tag */}
                       <div className="flex min-h-[180px] h-full flex-col">
-                        <p className="mb-3 text-[10px] font-bold leading-relaxed text-[#E69A38] md:text-xs">
+                        <p className="mb-3 text-sm font-bold leading-relaxed text-[#E69A38] md:text-base">
                           {item.name}
                         </p>
 
-                        <p className="text-sm font-semibold text-white md:text-base">
+                        <p className="text-base font-semibold text-white md:text-lg">
                           {item.title}
                         </p>
 
-                        <p className="mt-1.5 text-[11px] text-white/60 md:text-xs">
+                        <p className="mt-1.5 text-sm text-white/60 md:text-base">
                           {item.detail}
                         </p>
 
-                        <span className="mt-auto inline-block w-fit rounded-md bg-[#285C3E] px-2.5 py-1.5 text-[9px] font-medium text-[#C9E4CC] md:text-[10px]">
+                        <span className="mt-auto inline-block w-fit rounded-md bg-[#285C3E] px-2.5 py-1.5 text-xs font-medium text-[#C9E4CC] md:text-sm">
                           {certificationNames[index]}
                         </span>
                       </div>

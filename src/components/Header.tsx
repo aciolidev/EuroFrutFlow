@@ -8,6 +8,8 @@ import { Plus_Jakarta_Sans } from "next/font/google";
 import { useState } from "react";
 // Icons: "☰" (open menu) and "X" (close menu)
 import { Menu, X } from "lucide-react";
+// Animation library (green dot sliding between languages)
+import { motion } from "motion/react";
 // Current language, function to change it and texts
 import { useLanguage } from "@/i18n/useLanguage";
 // List of languages: ["pt", "en", "es"]
@@ -18,10 +20,17 @@ const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
-// Section anchors, in the same order as the link labels in translations.ts:
+// WhatsApp Web link (number set in src/lib/whatsapp.ts)
+import { WHATSAPP_URL, newTabProps } from "@/lib/whatsapp";
+
+// Link targets, in the same order as the link labels in translations.ts:
 // O grupo -> institutional timeline, Produtos -> catalog, Qualidade -> operational standard,
-// Sou Produtor and Contato -> commercial contact block (there is no growers section yet)
-const linkHrefs = ["#o-grupo", "#produtos", "#qualidade", "#mesa-comercial", "#mesa-comercial"];
+// Sou Produtor -> commercial contact block (there is no growers section yet),
+// Contato -> WhatsApp Web
+const linkHrefs = ["#o-grupo", "#produtos", "#qualidade", "#mesa-comercial", WHATSAPP_URL];
+
+// External links (not "#" anchors) open in a new tab
+const linkProps = (href: string) => (href.startsWith("#") ? {} : newTabProps);
 
 //Create a header component with a logo and navigation links
 // Mobile-first: base classes are for phones, "lg:" classes keep the original desktop layout.
@@ -48,7 +57,7 @@ export default function Header() {
       {/* Labels come from translations.ts, targets from linkHrefs (same order) */}
       <nav className="hidden lg:flex gap-[44px] text-[19px] font-medium leading-[28px]">
         {t.header.links.map((label, index) => (
-          <a key={label} href={linkHrefs[index]}>{label}</a>
+          <a key={label} href={linkHrefs[index]} {...linkProps(linkHrefs[index])}>{label}</a>
         ))}
       </nav>
 
@@ -58,24 +67,36 @@ export default function Header() {
         <div
           role="group"
           aria-label={t.header.languageAria}
-          className="flex items-center gap-2 lg:gap-3 h-[34px] lg:h-[40px] px-3 lg:px-4 rounded-full border-2 border-[#E2E0D6] text-[13px] leading-[18px] lg:text-[16px] lg:leading-[22px]"
+          className="flex items-center justify-center gap-[18px] lg:gap-[22px] h-[34px] lg:h-[40px] px-[18px] lg:px-[22px] rounded-full border-2 border-[#E2E0D6] text-[13px] leading-[18px] lg:text-[16px] lg:leading-[22px]"
         >
-          {/* Green dot (decoration) */}
-          <span className="w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-[#0A9467]"></span>
-          {/* One button per language: PT · EN · ES */}
-          {languages.map((item, index) => (
-            <span key={item} className="flex items-center gap-2 lg:gap-3">
-              {/* Dot separator before every language except the first */}
-              {index > 0 && <span className="text-gray-300">·</span>}
-              {/* aria-pressed tells screen readers which language is selected.
-                  Selected language: dark text; others: gray, dark on hover */}
-              <button
-                type="button"
-                onClick={() => setLang(item)}
-                aria-pressed={lang === item}
-                className={`font-semibold transition-colors cursor-pointer ${lang === item ? "text-[#14261C]" : "text-gray-400 hover:text-[#14261C]"}`}>
-                {item.toUpperCase()}
-              </button>
+          {/* One button per language: PT EN ES.
+              The texts are centered in the pill (same padding on both sides) and never move.
+              The gaps and the padding leave room for the green dot before any language. */}
+          {languages.map((item) => (
+            <span key={item} className="flex items-center">
+              <span className="relative flex items-center">
+                {/* Green dot: just to the left of the selected language.
+                    "absolute" = it takes no space, so the texts stay in place;
+                    layoutId makes it slide smoothly to the new language */}
+                {lang === item && (
+                  <span className="absolute inset-y-0 right-full mr-[3px] flex items-center" aria-hidden="true">
+                    <motion.span
+                      layoutId="language-dot"
+                      transition={{ type: "spring", stiffness: 500, damping: 35 }}
+                      className="block w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-[#0A9467]"
+                    />
+                  </span>
+                )}
+                {/* aria-pressed tells screen readers which language is selected.
+                    Selected language: dark text; others: gray, dark on hover */}
+                <button
+                  type="button"
+                  onClick={() => setLang(item)}
+                  aria-pressed={lang === item}
+                  className={`font-semibold transition-colors cursor-pointer ${lang === item ? "text-[#14261C]" : "text-gray-400 hover:text-[#14261C]"}`}>
+                  {item.toUpperCase()}
+                </button>
+              </span>
             </span>
           ))}
         </div>
@@ -102,6 +123,7 @@ export default function Header() {
             <a
               key={label}
               href={linkHrefs[index]}
+              {...linkProps(linkHrefs[index])}
               onClick={() => setMenuAberto(false)}
               className="py-3 border-b border-[#EEECE4] last:border-b-0"
             >

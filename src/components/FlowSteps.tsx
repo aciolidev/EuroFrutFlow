@@ -52,15 +52,15 @@ export default function FlowSteps() {
             <img src={`/images/icons/${etapa.icone}`} alt="" className="w-6 h-6" />
           </div>
           {/* "ETAPA 01" in orange */}
-          <span className="mt-[17px] font-bold text-[12px] leading-[18px] tracking-[0.6px] text-[#E37A24]">
+          <span className="mt-[17px] font-bold text-[13px] leading-[18px] lg:text-[14px] lg:leading-[20px] tracking-[0.6px] text-[#E37A24]">
             {t.flow.stepLabel} {etapa.numero}
           </span>
           {/* Step name */}
-          <h3 className="mt-[4px] font-bold text-[15px] leading-[22px] lg:text-[17px] lg:leading-[26px] text-[#14261C]">
+          <h3 className="mt-[4px] font-bold text-[16px] leading-[23px] lg:text-[19px] lg:leading-[27px] text-[#14261C]">
             {t.flow.steps[index].title}
           </h3>
           {/* Short description */}
-          <p className="mt-[4px] font-normal text-[13px] leading-[18px] lg:text-[14px] lg:leading-[19px] text-[#68706B]">
+          <p className="mt-[4px] font-normal text-[14px] leading-[20px] lg:text-[16px] lg:leading-[23px] text-[#68706B]">
             {t.flow.steps[index].description}
           </p>
         </motion.div>

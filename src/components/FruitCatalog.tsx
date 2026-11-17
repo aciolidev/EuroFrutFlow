@@ -1,13 +1,13 @@
 "use client";
 
 // React hook to remember the selected filter
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 // Animation library
 import { motion, AnimatePresence } from "motion/react";
 import { useLanguage } from "@/i18n/useLanguage";
 // Next.js optimized image component
 import Image from "next/image";
-import { Info } from "lucide-react";
+import { ChevronLeft, ChevronRight, Info, Search, X } from "lucide-react";
 // Google Fonts loaded through Next.js
 import { Plus_Jakarta_Sans, Inter, Figtree } from "next/font/google";
 
@@ -26,6 +26,9 @@ const figtree = Figtree({
   subsets: ["latin"],
 });
 
+// "Cotar" link: opens WhatsApp Web in a new tab (number set in src/lib/whatsapp.ts)
+import { WHATSAPP_URL, newTabProps } from "@/lib/whatsapp";
+
 // Photo of each product and whether it appears in the "Exportação" filter.
 // Same order as the products in translations.ts.
 const dadosProdutos = [
@@ -40,49 +43,65 @@ const dadosProdutos = [
 // Position of the "Exportação" button in the filters list (Todos = 0, Mercado interno = 1)
 const FILTRO_EXPORTACAO = 2;
 
-// How many cards are shown at first, and how many more each "Abrir mais" click adds
+// How many cards each page shows (2 rows of 3)
 const POR_PAGINA = 6;
+
+// Text used for the search comparison: lowercase and without accents,
+// so "maca", "Maçã" and "MAÇA" all match each other
+function normalizar(texto: string) {
+  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
+}
 
 // Sizes follow the same scale as the InstitutionalTimeline section
 export default function FruitCatalog() {
   // Selected filter (position in the list; starts with the first one, "Todos")
   const [filtro, setFiltro] = useState(0);
-  // How many cards are currently shown
-  const [quantidade, setQuantidade] = useState(POR_PAGINA);
-  // true after "Abrir mais" is clicked with nothing left to show
-  const [semMais, setSemMais] = useState(false);
-  // The notice receives keyboard focus when it replaces the button
-  // (otherwise the focus would be lost when the button disappears)
-  const avisoRef = useRef<HTMLParagraphElement>(null);
-  useEffect(() => {
-    if (semMais) avisoRef.current?.focus();
-  }, [semMais]);
+  // Current page (starts at 1)
+  const [pagina, setPagina] = useState(1);
+  // Text typed in the search bar
+  const [busca, setBusca] = useState("");
+  // Search input, to give it focus back after clearing it
+  const buscaRef = useRef<HTMLInputElement>(null);
+  // Top of the catalog, to scroll back there when the page changes
+  const topoRef = useRef<HTMLDivElement>(null);
   // Texts in the selected language
   const { t } = useLanguage();
 
   // Join the translated texts with the fixed data of each product,
-  // then keep only the export fruits when the "Exportação" filter is selected
+  // keep only the export fruits when the "Exportação" filter is selected,
+  // then keep only the products whose name contains the searched text
   const produtos = t.catalog.products.map((texto, i) => ({ ...texto, ...dadosProdutos[i] }));
-  const produtosVisiveis =
-    filtro === FILTRO_EXPORTACAO ? produtos.filter((produto) => produto.exportacao) : produtos;
-  // Only the first "quantidade" cards are on screen
-  const produtosNaTela = produtosVisiveis.slice(0, quantidade);
+  const termo = normalizar(busca);
+  const produtosVisiveis = produtos
+    .filter((produto) => filtro !== FILTRO_EXPORTACAO || produto.exportacao)
+    .filter((produto) => normalizar(produto.name).includes(termo));
+
+  // Number of pages (at least 1, even with no results)
+  const totalPaginas = Math.max(1, Math.ceil(produtosVisiveis.length / POR_PAGINA));
+  // Safety: never past the last page
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  // Cards of the current page only
+  const produtosNaTela = produtosVisiveis.slice((paginaAtual - 1) * POR_PAGINA, paginaAtual * POR_PAGINA);
 
   // Changing the filter starts again from the first page
   function trocarFiltro(i: number) {
     setFiltro(i);
-    setQuantidade(POR_PAGINA);
-    setSemMais(false);
+    setPagina(1);
   }
 
-  // "Abrir mais": shows the next cards if there are any; otherwise shows the "no more products" message.
-  // Today all products fit on the first page, so the message appears.
-  // When more products are added to translations.ts (and dadosProdutos), the button reveals them.
-  function abrirMais() {
-    if (produtosVisiveis.length > quantidade) {
-      setQuantidade(quantidade + POR_PAGINA);
-    } else {
-      setSemMais(true);
+  // Typing in the search bar also goes back to the first page
+  function trocarBusca(texto: string) {
+    setBusca(texto);
+    setPagina(1);
+  }
+
+  // Goes to another page and scrolls smoothly back to the top of the catalog
+  // (only if the top is above the screen, so it does not jump when already visible)
+  function irParaPagina(numero: number) {
+    setPagina(numero);
+    const topo = topoRef.current;
+    if (topo && topo.getBoundingClientRect().top < 0) {
+      topo.scrollIntoView({ behavior: "smooth", block: "start" });
     }
   }
 
@@ -91,7 +110,7 @@ export default function FruitCatalog() {
     <section id="produtos" className={`${jakarta.className} px-6 py-20 sm:px-8 md:py-24 lg:py-28`}>
 
       {/* Section container: same max width as the other sections */}
-      <div className="mx-auto max-w-[1260px]">
+      <div ref={topoRef} className="mx-auto max-w-[1260px] scroll-mt-6">
 
         {/* 1. Header row: label on the left, badge on the right, gray line below */}
         <div className="flex justify-between items-center gap-3 lg:pr-[95px] pb-[10px] border-b-2 border-[#E2E8F0]">
@@ -108,10 +127,14 @@ export default function FruitCatalog() {
           {t.catalog.title}
         </h2>
 
-        {/* 2. Filter buttons.
+        {/* 2. Toolbar: filters, search bar and pagination on the same row
+            (centered; on smaller screens the groups wrap onto new lines) */}
+        <div className="mt-[24px] lg:mt-[32px] flex flex-wrap items-center justify-center gap-[12px] lg:gap-[20px]">
+
+        {/* Filter buttons.
             The orange pill is a separate element that slides
             from one button to another (layoutId). */}
-        <div className={`${figtree.className} mt-[24px] lg:mt-[32px] flex flex-wrap justify-center gap-[8px] lg:gap-[20px] font-semibold text-[14px] leading-[20px] lg:text-[21px] lg:leading-[26px]`}>
+        <div className={`${figtree.className} flex flex-wrap justify-center gap-[8px] lg:gap-[20px] font-semibold text-[14px] leading-[20px] lg:text-[21px] lg:leading-[26px]`}>
           {t.catalog.filters.map((item, i) => (
             <button
               key={i}
@@ -140,16 +163,106 @@ export default function FruitCatalog() {
           ))}
         </div>
 
+        {/* Search bar: filters the cards by product name while the visitor types.
+            White pill with the same gray border as the filter buttons; orange border on focus.
+            The "X" button appears only when there is text and clears it. */}
+        <div className="flex w-full justify-center sm:w-auto">
+          <div className="relative w-full sm:w-[300px] lg:w-[320px]">
+            <Search
+              className="pointer-events-none absolute left-[18px] lg:left-[22px] top-1/2 -translate-y-1/2 h-[20px] w-[20px] lg:h-[22px] lg:w-[22px] text-[#94A3B8]"
+              aria-hidden="true"
+            />
+            <input
+              ref={buscaRef}
+              type="search"
+              value={busca}
+              onChange={(e) => trocarBusca(e.target.value)}
+              placeholder={t.catalog.searchPlaceholder}
+              aria-label={t.catalog.searchLabel}
+              className={`${inter.className} w-full rounded-full border-2 border-[#E2E8F0] bg-white py-[9px] pl-[48px] pr-[48px] lg:py-[18px] lg:pl-[56px] lg:pr-[56px] text-[15px] leading-[22px] lg:text-[18px] lg:leading-[26px] text-[#0F172A] placeholder:text-[#94A3B8] outline-none transition-colors focus:border-[#F06000] [&::-webkit-search-cancel-button]:hidden`}
+            />
+            {busca && (
+              <button
+                type="button"
+                onClick={() => {
+                  trocarBusca("");
+                  buscaRef.current?.focus();
+                }}
+                aria-label={t.catalog.clearSearch}
+                className="absolute right-[12px] lg:right-[16px] top-1/2 -translate-y-1/2 flex h-[30px] w-[30px] items-center justify-center rounded-full text-[#64748B] transition-colors hover:bg-[#F1F5F9] hover:text-[#0F172A] cursor-pointer"
+              >
+                <X className="h-[18px] w-[18px]" aria-hidden="true" />
+              </button>
+            )}
+          </div>
+        </div>
+
+          {/* Pagination: ‹ 1 2 3 ›
+              Round buttons; the current page is orange (same sliding pill as the filters).
+              The arrows are disabled on the first / last page.
+              Always visible, so the row does not jump when the search finds nothing. */}
+          {(
+            <nav aria-label={t.catalog.paginationLabel} className={`${figtree.className} flex items-center justify-center gap-[8px] lg:gap-[12px]`}>
+              <button
+                type="button"
+                onClick={() => irParaPagina(paginaAtual - 1)}
+                disabled={paginaAtual === 1}
+                aria-label={t.catalog.previousPage}
+                className="flex h-[44px] w-[44px] lg:h-[52px] lg:w-[52px] items-center justify-center rounded-full border-2 border-[#E2E8F0] bg-white text-[#F06000] transition-colors hover:border-[#F06000]/40 disabled:cursor-default disabled:text-[#CBD5E1] disabled:hover:border-[#E2E8F0] cursor-pointer"
+              >
+                <ChevronLeft className="h-[20px] w-[20px] lg:h-[24px] lg:w-[24px]" aria-hidden="true" />
+              </button>
+
+              {Array.from({ length: totalPaginas }, (_, i) => i + 1).map((numero) => (
+                <button
+                  key={numero}
+                  type="button"
+                  onClick={() => irParaPagina(numero)}
+                  // aria-current marks the current page for screen readers
+                  aria-current={numero === paginaAtual ? "page" : undefined}
+                  aria-label={`${t.catalog.pageLabel} ${numero}`}
+                  className="relative flex h-[44px] w-[44px] lg:h-[52px] lg:w-[52px] items-center justify-center rounded-full border-2 border-[#E2E8F0] bg-white font-semibold text-[17px] lg:text-[20px] cursor-pointer"
+                >
+                  {numero === paginaAtual && (
+                    <motion.span
+                      layoutId="pagina-ativa"
+                      className="absolute -inset-[2px] z-10 rounded-full bg-[#F06000]"
+                      transition={{ type: "spring", bounce: 0, duration: 0.4 }}
+                    />
+                  )}
+                  <span className={`relative z-20 transition-colors duration-300 ${numero === paginaAtual ? "text-white" : "text-[#F06000]"}`}>
+                    {numero}
+                  </span>
+                </button>
+              ))}
+
+              <button
+                type="button"
+                onClick={() => irParaPagina(paginaAtual + 1)}
+                disabled={paginaAtual === totalPaginas}
+                aria-label={t.catalog.nextPage}
+                className="flex h-[44px] w-[44px] lg:h-[52px] lg:w-[52px] items-center justify-center rounded-full border-2 border-[#E2E8F0] bg-white text-[#F06000] transition-colors hover:border-[#F06000]/40 disabled:cursor-default disabled:text-[#CBD5E1] disabled:hover:border-[#E2E8F0] cursor-pointer"
+              >
+                <ChevronRight className="h-[20px] w-[20px] lg:h-[24px] lg:w-[24px]" aria-hidden="true" />
+              </button>
+            </nav>
+          )}
+
+        </div>
+
         {/* 3. Product cards: 1 column on phones, 2 on tablets/small laptops,
             3 columns (2 rows of 3) on screens 1280px and wider */}
         {/* Changing the filter: the current grid fades out quickly ("exit"),
             then the new grid mounts and its cards rise in one after the other.
             mode="wait" waits for the fade-out before showing the new cards.
             "Todos" and "Mercado interno" show the same list, so they share
-            the same key and switching between them does not animate. */}
+            the same key and switching between them does not animate.
+            Changing the page also swaps the grid the same way.
+            Typing in the search bar does not swap the grid (it would flicker on
+            every key); the cards that no longer match simply leave. */}
         <AnimatePresence mode="wait" initial={false}>
         <motion.div
-          key={filtro === FILTRO_EXPORTACAO ? "exportacao" : "todos"}
+          key={`${filtro === FILTRO_EXPORTACAO ? "exportacao" : "todos"}-${paginaAtual}`}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
           className="mt-[24px] lg:mt-[32px] grid grid-cols-1 md:grid-cols-2 gap-[16px] lg:grid-cols-[repeat(2,423px)] lg:justify-center lg:gap-[25px] xl:grid-cols-3"
         >
@@ -202,7 +315,8 @@ export default function FruitCatalog() {
               <div className={`${inter.className} flex justify-between items-center gap-x-3 whitespace-nowrap pt-[12px] lg:pt-[20px] border-t-2 border-[#F1F5F9] text-[17px] leading-[26px] lg:text-[24px] lg:leading-[37px] xl:text-[20px] xl:leading-[31px]`}>
                 <span className="font-semibold text-[#047857]">{produto.status}</span>
                 {/* The arrow moves right when the card is hovered */}
-                <a href="#mesa-comercial" className="font-medium text-[#0F172A] transition-colors group-hover:text-[#F06000]">
+                {/* Opens WhatsApp Web in a new tab */}
+                <a href={WHATSAPP_URL} {...newTabProps} className="font-medium text-[#0F172A] transition-colors group-hover:text-[#F06000]">
                   {t.catalog.quote}{" "}
                   <span className="inline-block transition-transform group-hover:translate-x-1">→</span>
                 </a>
@@ -213,43 +327,15 @@ export default function FruitCatalog() {
         </motion.div>
         </AnimatePresence>
 
-        {/* 4. "Abrir mais" button. When there are no more products, the button itself
-            turns into a light-gray notice in the same place (same size and shape).
-            Changing the filter turns it back into the button. */}
-        <div className="mt-[32px] flex justify-center">
-          <AnimatePresence mode="wait" initial={false}>
-            {semMais ? (
-              // role="status": screen readers announce the notice.
-              // tabIndex={-1}: it can receive focus from code, but is not a Tab stop.
-              <motion.p
-                key="aviso"
-                ref={avisoRef}
-                role="status"
-                tabIndex={-1}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
-                className={`${figtree.className} inline-flex items-center gap-[10px] px-[28px] py-[14px] lg:px-[39px] lg:py-[19px] rounded-full bg-[#F1F5F9] border-2 border-[#E2E8F0] text-[#64748B] font-semibold text-[17px] leading-[22px] lg:text-[23px] lg:leading-[28px] outline-none`}
-              >
-                <Info className="h-[20px] w-[20px] lg:h-[24px] lg:w-[24px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
-                {t.catalog.noMore}
-              </motion.p>
-            ) : (
-              <motion.button
-                key="botao"
-                type="button"
-                onClick={abrirMais}
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.2 }}
-                className={`${figtree.className} px-[28px] py-[14px] lg:px-[39px] lg:py-[19px] rounded-full bg-[#F06000] text-white font-semibold text-[17px] leading-[22px] lg:text-[23px] lg:leading-[28px] cursor-pointer hover:bg-[#D45500] transition-colors`}
-              >
-                {t.catalog.showMore}
-              </motion.button>
-            )}
-          </AnimatePresence>
+        {/* No results: light-gray notice in place of the cards.
+            role="status": screen readers announce it when it appears. */}
+        <div role="status">
+          {produtosVisiveis.length === 0 && (
+            <p className={`${figtree.className} mx-auto mt-[24px] lg:mt-[32px] flex w-fit items-center gap-[10px] px-[28px] py-[14px] lg:px-[39px] lg:py-[19px] rounded-full bg-[#F1F5F9] border-2 border-[#E2E8F0] text-[#64748B] font-semibold text-[17px] leading-[22px] lg:text-[23px] lg:leading-[28px]`}>
+              <Info className="h-[20px] w-[20px] lg:h-[24px] lg:w-[24px] shrink-0" strokeWidth={2.2} aria-hidden="true" />
+              {t.catalog.noResults}
+            </p>
+          )}
         </div>
 
       </div>

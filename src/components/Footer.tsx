@@ -37,10 +37,10 @@ export default function Footer() {
             />
 
             <span className="flex flex-col leading-none">
-                <span className="font-serif text-xl font-bold tracking-wide text-[#91C6A0]">
+                <span className="font-serif text-xl font-bold tracking-wide text-[#91C6A0] md:text-2xl">
                 EUROFRUT
                 </span>
-                <span className="mt-1 text-[9px] font-semibold tracking-[0.2em] text-white/70">
+                <span className="mt-1 text-[10px] font-semibold tracking-[0.2em] text-white/70 md:text-[11px]">
                 {t.footer.group}
                 </span>
             </span>
@@ -50,19 +50,19 @@ export default function Footer() {
               On phones they share the full width; from 640px they keep a minimum width */}
           <div className="flex w-full gap-3 sm:w-auto">
             <div className="flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-white/[0.08] bg-white/[0.045] px-3 py-3 sm:min-w-[130px] sm:flex-none">
-              <span className="text-xl font-bold text-[#24C96B] sm:text-2xl">
+              <span className="text-xl font-bold text-[#24C96B] sm:text-2xl md:text-3xl">
                 {t.footer.hectaresValue}
               </span>
-              <span className="mt-1 text-[9px] text-white/65 sm:text-[10px]">
+              <span className="mt-1 text-[11px] text-white/65 sm:text-xs md:text-sm">
                 {t.footer.hectaresLabel}
               </span>
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col justify-center rounded-xl border border-white/[0.08] bg-white/[0.045] px-3 py-3 sm:min-w-[145px] sm:flex-none">
-              <span className="text-xl font-bold text-[#24C96B] sm:text-2xl">
+              <span className="text-xl font-bold text-[#24C96B] sm:text-2xl md:text-3xl">
                 {t.footer.tonsValue}
               </span>
-              <span className="mt-1 text-[9px] text-white/65 sm:text-[10px]">
+              <span className="mt-1 text-[11px] text-white/65 sm:text-xs md:text-sm">
                 {t.footer.tonsLabel}
               </span>
             </div>
@@ -73,7 +73,7 @@ export default function Footer() {
         <div className="mx-auto grid max-w-3xl grid-cols-1 gap-9 py-9 sm:grid-cols-2 sm:gap-16 sm:py-10">
           {/* Navigation links: labels from translations.ts, targets from navigationHrefs */}
           <div>
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-white">
+            <h3 className="mb-3 text-base font-bold uppercase tracking-wide text-white md:text-lg">
               {t.footer.navTitle}
             </h3>
 
@@ -82,7 +82,7 @@ export default function Footer() {
                 <li key={navigationHrefs[index]}>
                   <a
                     href={navigationHrefs[index]}
-                    className="text-sm text-[#9AA9A2] transition-colors duration-200 hover:text-white"
+                    className="text-base text-[#9AA9A2] transition-colors duration-200 hover:text-white md:text-lg"
                   >
                     {label}
                   </a>
@@ -93,11 +93,11 @@ export default function Footer() {
 
           {/* B2B operations: opening hours, 24h support and sales email */}
           <div>
-            <h3 className="mb-3 text-sm font-bold uppercase tracking-wide text-white">
+            <h3 className="mb-3 text-base font-bold uppercase tracking-wide text-white md:text-lg">
               {t.footer.opsTitle}
             </h3>
 
-            <div className="space-y-2 text-sm text-[#9AA9A2]">
+            <div className="space-y-2 text-base text-[#9AA9A2] md:text-lg">
               <p>{t.footer.hours}</p>
               <p>{t.footer.onCall}</p>
               {/* mailto: opens the visitor's email app with this address filled in */}
@@ -113,11 +113,11 @@ export default function Footer() {
 
         {/* Bottom line: copyright and "exclusive channel for businesses" note */}
         <div className="border-t border-white/10 pt-6 text-center">
-          <p className="text-xs leading-relaxed text-[#788D82] sm:text-sm">
+          <p className="text-sm leading-relaxed text-[#788D82] md:text-base">
             {t.footer.copyright}
           </p>
 
-          <p className="mt-2 text-xs leading-relaxed text-[#788D82] sm:text-sm">
+          <p className="mt-2 text-sm leading-relaxed text-[#788D82] md:text-base">
             {t.footer.exclusive}
           </p>
         </div>

@@ -48,7 +48,7 @@ export default function CommercialContact() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-5xl text-center"
         >
-          <span className="inline-flex rounded-full border border-[#087052]/15 bg-[#087052]/10 px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#087052]">
+          <span className="inline-flex rounded-full border border-[#087052]/15 bg-[#087052]/10 px-5 py-2 text-sm font-medium uppercase tracking-[0.16em] text-[#087052] md:text-base">
             {t.contact.label}
           </span>
 
@@ -80,27 +80,29 @@ export default function CommercialContact() {
                 transition={{ duration: 0.45, delay: index * 0.1 }}
                 className="flex items-center gap-4"
               >
-                <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full bg-[#E7EEE9] sm:h-[64px] sm:w-[64px]">
+                {/* Pin circle: grows with the screen, in proportion to the region texts
+                    (58px / 64px / 72px circle, 24px / 26px / 30px pin) */}
+                <div className="flex h-[58px] w-[58px] shrink-0 items-center justify-center rounded-full bg-[#E7EEE9] sm:h-[64px] sm:w-[64px] md:h-[72px] md:w-[72px]">
                   <MapPin
-                    size={25}
                     strokeWidth={2.5}
-                    className="text-[#F26B21]"
+                    aria-hidden="true"
+                    className="h-6 w-6 text-[#F26B21] sm:h-[26px] sm:w-[26px] md:h-[30px] md:w-[30px]"
                   />
                 </div>
 
                 <div className="min-w-0">
-                  <h3 className="mb-1.5 text-sm font-bold text-[#26352D] md:text-base">
+                  <h3 className="mb-1.5 text-base font-bold text-[#26352D] md:text-lg">
                     {region.name}
                   </h3>
 
-                  <p className="text-[13px] leading-relaxed text-[#657166] md:text-sm">
+                  <p className="text-sm leading-relaxed text-[#657166] md:text-base">
                     <strong className="font-semibold text-[#424D45]">
                       {t.contact.citiesLabel}
                     </strong>{" "}
                     {region.cities}
                   </p>
 
-                  <p className="text-[13px] leading-relaxed text-[#657166] md:text-sm">
+                  <p className="text-sm leading-relaxed text-[#657166] md:text-base">
                     <strong className="font-semibold text-[#424D45]">
                       {t.contact.productsLabel}
                     </strong>{" "}
@@ -132,10 +134,10 @@ export default function CommercialContact() {
                 href="https://www.google.com/maps/search/?api=1&query=Recife%2C%20Pernambuco"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1.5 text-[10px] font-semibold text-[#2765A8] shadow-sm transition-colors hover:bg-[#F2F5F9]"
+                className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-[#2765A8] md:text-sm shadow-sm transition-colors hover:bg-[#F2F5F9]"
               >
                 {t.contact.openMaps}
-                <ArrowUpRight size={12} />
+                <ArrowUpRight className="h-3.5 w-3.5 md:h-4 md:w-4" aria-hidden="true" />
               </a>
             </div>
           </motion.div>
@@ -154,7 +156,7 @@ export default function CommercialContact() {
             <div>
               <label
                 htmlFor="commercial-name"
-                className="mb-2 block text-[13px] font-semibold text-[#35473B] md:text-sm"
+                className="mb-2 block text-sm font-semibold text-[#35473B] md:text-base"
               >
                 {t.contact.nameLabel}
               </label>
@@ -168,14 +170,14 @@ export default function CommercialContact() {
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder={t.contact.namePlaceholder}
-                className="h-12 w-full rounded-lg border border-[#E7E4DC] bg-white px-4 text-sm text-[#26352D] outline-none transition-all placeholder:text-[#A5AAA4] focus:border-[#1F5C3A] focus:ring-2 focus:ring-[#1F5C3A]/10"
+                className="h-12 w-full rounded-lg border border-[#E7E4DC] bg-white px-4 text-base text-[#26352D] outline-none transition-all placeholder:text-[#A5AAA4] focus:border-[#1F5C3A] focus:ring-2 focus:ring-[#1F5C3A]/10"
               />
             </div>
 
             <div>
               <label
                 htmlFor="commercial-email"
-                className="mb-2 block text-[13px] font-semibold text-[#35473B] md:text-sm"
+                className="mb-2 block text-sm font-semibold text-[#35473B] md:text-base"
               >
                 {t.contact.emailLabel}
               </label>
@@ -189,7 +191,7 @@ export default function CommercialContact() {
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
                 placeholder={t.contact.emailPlaceholder}
-                className="h-12 w-full rounded-lg border border-[#E7E4DC] bg-white px-4 text-sm text-[#26352D] outline-none transition-all placeholder:text-[#A5AAA4] focus:border-[#1F5C3A] focus:ring-2 focus:ring-[#1F5C3A]/10"
+                className="h-12 w-full rounded-lg border border-[#E7E4DC] bg-white px-4 text-base text-[#26352D] outline-none transition-all placeholder:text-[#A5AAA4] focus:border-[#1F5C3A] focus:ring-2 focus:ring-[#1F5C3A]/10"
               />
             </div>
           </div>
@@ -200,7 +202,7 @@ export default function CommercialContact() {
               className="inline-flex items-center gap-2 rounded-full bg-[#F26B00] px-7 py-3 text-sm font-semibold text-white md:text-base transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#DB5E00] hover:shadow-md"
             >
               {t.contact.submit}
-              <ArrowRight size={16} />
+              <ArrowRight className="h-4 w-4 md:h-5 md:w-5" aria-hidden="true" />
             </button>
           </div>
         </motion.form>

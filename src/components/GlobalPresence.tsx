@@ -68,7 +68,7 @@ export default function GlobalPresence() {
             >
               {/* Big number (orange for the highlighted one) */}
               <span
-                className={`text-2xl font-bold leading-none sm:text-3xl ${
+                className={`text-2xl font-bold leading-none sm:text-3xl lg:text-4xl ${
                   item.accent ? "text-[#E78A35]" : "text-[#193C2B]"
                 }`}
               >
@@ -76,7 +76,7 @@ export default function GlobalPresence() {
               </span>
 
               {/* Small label below the number */}
-              <span className="mt-2 text-[9px] font-semibold tracking-[0.08em] text-[#85877F] sm:text-[10px]">
+              <span className="mt-2 text-[11px] font-semibold tracking-[0.08em] text-[#85877F] sm:text-xs md:text-sm">
                 {t.presence.indicators[index]}
               </span>
             </motion.div>
