@@ -1,67 +1,115 @@
+// "use client": the header has interactive parts (language buttons, mobile menu)
 "use client";
 
 //Import the Plus Jakarta Sans font from Google Fonts
 import { Plus_Jakarta_Sans } from "next/font/google";
 
+// useState: remembers whether the mobile menu is open
 import { useState } from "react";
+// Icons: "☰" (open menu) and "X" (close menu)
+import { Menu, X } from "lucide-react";
+// Current language, function to change it and texts
+import { useLanguage } from "@/i18n/useLanguage";
+// List of languages: ["pt", "en", "es"]
+import { languages } from "@/i18n/translations";
 
+// Font of the header
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
 });
 
+// Section anchors, in the same order as the link labels in translations.ts:
+// O grupo -> institutional timeline, Produtos -> catalog, Qualidade -> operational standard,
+// Sou Produtor and Contato -> commercial contact block (there is no growers section yet)
+const linkHrefs = ["#o-grupo", "#produtos", "#qualidade", "#mesa-comercial", "#mesa-comercial"];
+
 //Create a header component with a logo and navigation links
+// Mobile-first: base classes are for phones, "lg:" classes keep the original desktop layout.
 export default function Header() {
-  // Selected language (starts with PT)
-  const [idioma, setIdioma] = useState("PT");
+  // Selected language + texts in that language
+  const { lang, setLang, t } = useLanguage();
+  // Mobile menu open/closed
+  const [menuAberto, setMenuAberto] = useState(false);
 
   return (
     //Create a header class with flexbox to align items horizontally and space them out
-    <header className={`${jakarta.className} flex justify-between items-center w-full h-[96px] pl-[38px] pr-[53px] text-[#14261C]`}>
-    {/*Create a div for the logo*/}
-     <div className="flex-1 flex items-center">
-      <a href="/" aria-label="Grupo EuroFrut - página inicial" className="block">
-        <img src="/images/logo-eurofrutflow.svg" alt="Logo Eurofrut Grupo" className="block h-[62px] w-auto" />
-      </a>
-     </div>
-    {/*Create a nav element with links to different sections of the page*/}
-      <nav className="flex gap-[44px] text-[19px] font-medium leading-[28px]">
-        <a href="#o-grupo">O grupo</a>
-        <a href="#produtos">Produtos</a>
-        <a href="#qualidade">Qualidade</a>
-        <a href="#sou-produtor">Sou Produtor</a>
-        <a href="#contato">Contato</a>
-        </nav>
-        
-    {/*Create a div for the language selector*/}
-      <div className="flex-1 flex justify-end">
-        <div className="flex items-center gap-3 h-[40px] px-4 rounded-full border-2 border-[#E2E0D6] text-[16px] leading-[22px]">
-          <span className="w-2.5 h-2.5 rounded-full bg-[#0A9467]"></span>
-          <button
-            onClick={() => setIdioma("PT")}
-            className={`font-semibold transition-colors cursor-pointer ${idioma === "PT" ? "text-[#14261C]" : "text-gray-400 hover:text-[#14261C]"}`}>
-            PT
-          </button>
-
-          <span className="text-gray-300">·</span>
-
-          <button
-            onClick={() => setIdioma("EN")}
-            className={`font-semibold transition-colors cursor-pointer ${idioma === "EN" ? "text-[#14261C]" : "text-gray-400 hover:text-[#14261C]"}`}>
-            EN
-          </button>
-
-          <span className="text-gray-300">·</span>
-
-          <button
-            onClick={() => setIdioma("ES")}
-            className={`font-semibold transition-colors cursor-pointer ${idioma === "ES" ? "text-[#14261C]" : "text-gray-400 hover:text-[#14261C]"}`}>
-            ES
-          </button>
-        </div>
+    // "relative": reference point for the mobile dropdown menu (absolute) below
+    <header className={`${jakarta.className} relative flex justify-between items-center w-full h-[72px] pl-4 pr-4 lg:h-[96px] lg:pl-[38px] lg:pr-[53px] text-[#14261C]`}>
+      {/*Create a div for the logo*/}
+      {/* flex-1 on the logo and on the language box keeps the nav exactly in the middle */}
+      <div className="flex-1 flex items-center">
+        {/* Logo links to the home page; aria-label is the name read by screen readers */}
+        <a href="/" aria-label={t.header.homeAria} className="block">
+          <img src="/images/logo-eurofrutflow.svg" alt={t.header.logoAlt} className="block h-[44px] lg:h-[62px] w-auto" />
+        </a>
       </div>
 
-      
+      {/*Desktop navigation (hidden on phones)*/}
+      {/* Labels come from translations.ts, targets from linkHrefs (same order) */}
+      <nav className="hidden lg:flex gap-[44px] text-[19px] font-medium leading-[28px]">
+        {t.header.links.map((label, index) => (
+          <a key={label} href={linkHrefs[index]}>{label}</a>
+        ))}
+      </nav>
+
+      {/*Language selector + mobile menu button*/}
+      <div className="flex-1 flex justify-end items-center gap-2">
+        {/* role="group" + aria-label: screen readers announce these buttons as one group */}
+        <div
+          role="group"
+          aria-label={t.header.languageAria}
+          className="flex items-center gap-2 lg:gap-3 h-[34px] lg:h-[40px] px-3 lg:px-4 rounded-full border-2 border-[#E2E0D6] text-[13px] leading-[18px] lg:text-[16px] lg:leading-[22px]"
+        >
+          {/* Green dot (decoration) */}
+          <span className="w-2 h-2 lg:w-2.5 lg:h-2.5 rounded-full bg-[#0A9467]"></span>
+          {/* One button per language: PT · EN · ES */}
+          {languages.map((item, index) => (
+            <span key={item} className="flex items-center gap-2 lg:gap-3">
+              {/* Dot separator before every language except the first */}
+              {index > 0 && <span className="text-gray-300">·</span>}
+              {/* aria-pressed tells screen readers which language is selected.
+                  Selected language: dark text; others: gray, dark on hover */}
+              <button
+                type="button"
+                onClick={() => setLang(item)}
+                aria-pressed={lang === item}
+                className={`font-semibold transition-colors cursor-pointer ${lang === item ? "text-[#14261C]" : "text-gray-400 hover:text-[#14261C]"}`}>
+                {item.toUpperCase()}
+              </button>
+            </span>
+          ))}
+        </div>
+
+        {/* Mobile menu button (hidden from 1024px up, where the full nav is visible).
+            aria-expanded tells screen readers whether the menu is open */}
+        <button
+          type="button"
+          onClick={() => setMenuAberto(!menuAberto)}
+          aria-label={menuAberto ? t.header.closeMenu : t.header.openMenu}
+          aria-expanded={menuAberto}
+          className="lg:hidden flex items-center justify-center w-[38px] h-[38px] rounded-full border-2 border-[#E2E0D6] cursor-pointer"
+        >
+          {menuAberto ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </div>
+
+      {/*Mobile dropdown menu*/}
+      {/* Only rendered while open; drops below the header (top-full) over the page.
+          Clicking a link closes the menu */}
+      {menuAberto && (
+        <nav className="lg:hidden absolute top-full left-0 right-0 z-50 flex flex-col px-4 pb-4 bg-[#FAF9F6] border-b border-[#E2E0D6] shadow-sm text-[17px] font-medium">
+          {t.header.links.map((label, index) => (
+            <a
+              key={label}
+              href={linkHrefs[index]}
+              onClick={() => setMenuAberto(false)}
+              className="py-3 border-b border-[#EEECE4] last:border-b-0"
+            >
+              {label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
-    
   );
 }

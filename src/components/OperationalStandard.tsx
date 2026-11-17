@@ -1,13 +1,28 @@
+// "use client": uses scroll/hover animations and the selected language (both run in the browser)
 "use client";
 
-import type { ReactNode } from "react";
-import { motion } from "motion/react";
+// "Padrão operacional" section: label, title "Qualidade começa antes...", text
+// and 6 round icons (Seleção, Padronização, Origem, Conservação, Logística, Regularidade).
 
+import type { ReactNode } from "react";
+// Animation library
+import { motion } from "motion/react";
+// Texts in the selected language
+import { useLanguage } from "@/i18n/useLanguage";
+
+// Shape of each item of the icons list
 type Step = {
-  label: string;
+  // Internal identifier (used as React "key")
+  id: string;
+  // Drawing of the icon (an <svg> element)
   icon: ReactNode;
 };
 
+// Settings shared by every icon:
+// - 48x48 drawing area
+// - "currentColor": the icon takes the text color of its parent (dark green)
+// - 48px on phones, 56px from 640px
+// - aria-hidden: decorative, the name is written below each icon
 const svgProps = {
   viewBox: "0 0 48 48",
   fill: "currentColor",
@@ -15,7 +30,9 @@ const svgProps = {
   "aria-hidden": true as const,
 };
 
-/* Selo circular com check (usado em Padronização e Regularidade) */
+/* Round badge with a check mark (used in the Padronização and Regularidade icons).
+   cx / cy = position of the badge center inside the icon.
+   A white circle around it separates the badge from the drawing behind. */
 function CheckBadge({ cx, cy }: { cx: number; cy: number }) {
   return (
     <>
@@ -33,9 +50,11 @@ function CheckBadge({ cx, cy }: { cx: number; cy: number }) {
   );
 }
 
+// Icons of each step; labels come from translations.ts
+// Each icon is drawn with SVG shapes: <path> (free shape), <circle>, <rect> (rectangle)
 const steps: Step[] = [
   {
-    label: "Seleção",
+    id: "selecao",
     icon: (
       <svg {...svgProps}>
         <path d="M20.2 12.6c-1.1-2.6-.5-5.5 1.9-7.6l1.6 1.5c-1.7 1.6-2.1 3.7-1.4 5.8z" />
@@ -49,7 +68,7 @@ const steps: Step[] = [
     ),
   },
   {
-    label: "Padronização",
+    id: "padronizacao",
     icon: (
       <svg {...svgProps}>
         <rect x="8" y="9" width="26" height="33" rx="3" fill="none" stroke="currentColor" strokeWidth="3" />
@@ -73,7 +92,7 @@ const steps: Step[] = [
     ),
   },
   {
-    label: "Origem",
+    id: "origem",
     icon: (
       <svg {...svgProps}>
         <path d="M9 34h7l-4 10H2z" />
@@ -89,7 +108,7 @@ const steps: Step[] = [
     ),
   },
   {
-    label: "Conservação",
+    id: "conservacao",
     icon: (
       <svg {...svgProps}>
         <path d="M3 18.5 24 6l21 12.5v4.5L24 10.5 3 23z" />
@@ -102,7 +121,7 @@ const steps: Step[] = [
     ),
   },
   {
-    label: "Logística",
+    id: "logistica",
     icon: (
       <svg {...svgProps}>
         <path d="M3 16h8M5 22h6M2 28h9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
@@ -117,7 +136,7 @@ const steps: Step[] = [
     ),
   },
   {
-    label: "Regularidade",
+    id: "regularidade",
     icon: (
       <svg {...svgProps}>
         <rect x="5" y="9" width="35" height="32" rx="4" fill="none" stroke="currentColor" strokeWidth="3" />
@@ -138,17 +157,22 @@ const steps: Step[] = [
 ];
 
 export default function OperationalStandard() {
+  const { t } = useLanguage();
+
   return (
-    <section className="w-full bg-[#FAF9F6] px-6 py-20 sm:py-24 lg:py-28">
-      <div className="mx-auto flex max-w-6xl flex-col items-center text-center">
+    // id="qualidade": target of the "Qualidade" link in the header menu
+    <section id="qualidade" className="w-full bg-[#FAF9F6] px-6 py-20 sm:px-8 md:py-24 lg:py-28">
+      {/* Everything centered in one column */}
+      <div className="mx-auto flex max-w-[1260px] flex-col items-center text-center">
+        {/* Label, title and text appear one after the other (delays 0, 0.1s and 0.2s) */}
         <motion.span
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.5 }}
-          className="text-base font-bold uppercase tracking-[0.15em] text-[#1f5c3a] sm:text-lg"
+          className="text-base font-bold uppercase tracking-[0.14em] text-[#1f5c3a] sm:text-lg"
         >
-          Padrão operacional
+          {t.standard.label}
         </motion.span>
 
         <motion.h2
@@ -158,8 +182,9 @@ export default function OperationalStandard() {
           transition={{ duration: 0.6, delay: 0.1 }}
           className="mt-4 max-w-5xl text-4xl font-bold leading-[1.12] tracking-tight text-[#0f172a] sm:text-5xl lg:text-[3.5rem]"
         >
-          Qualidade começa antes da fruta chegar{" "}
-          <span className="block">à sua loja.</span>
+          {/* "block" forces the end of the title ("à sua loja.") onto its own line */}
+          {t.standard.titleStart}{" "}
+          <span className="block">{t.standard.titleEnd}</span>
         </motion.h2>
 
         <motion.p
@@ -167,22 +192,25 @@ export default function OperationalStandard() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.6 }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="mt-7 max-w-3xl text-base leading-relaxed text-slate-500 sm:text-lg lg:text-xl"
+          className="mt-6 max-w-3xl text-base leading-relaxed text-slate-500 md:text-lg"
         >
-          Cada etapa do nosso processo é pensada para garantir que a fruta chegue
-          ao seu negócio com o padrão que seus clientes esperam.
+          {t.standard.description}
         </motion.p>
 
-        <ul className="mt-16 grid w-full max-w-[900px] grid-cols-3 justify-items-center gap-x-2 gap-y-10 sm:mt-20 sm:grid-cols-6 sm:gap-x-1 lg:mt-24">
+        {/* Icons: 3 per row on phones (2 rows), all 6 in one row from 640px */}
+        <ul className="mt-14 grid w-full max-w-[900px] grid-cols-3 justify-items-center gap-x-2 gap-y-10 sm:grid-cols-6 sm:gap-x-1 md:mt-16">
           {steps.map((step, index) => (
+            // Each icon grows in (scale 0.9 -> 1) slightly after the previous one
             <motion.li
-              key={step.label}
+              key={step.id}
               initial={{ opacity: 0, y: 20, scale: 0.9 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true, amount: 0.5 }}
               transition={{ duration: 0.5, delay: 0.25 + index * 0.08 }}
               className="flex w-full flex-col items-center gap-4"
             >
+              {/* Green circle around the icon: on hover it rises, grows a little
+                  (spring animation) and gets a light green background */}
               <motion.div
                 whileHover={{ y: -4, scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 300, damping: 18 }}
@@ -191,7 +219,7 @@ export default function OperationalStandard() {
                 {step.icon}
               </motion.div>
               <span className="text-sm font-bold text-[#1f5c3a] sm:text-base lg:text-lg">
-                {step.label}
+                {t.standard.steps[index]}
               </span>
             </motion.li>
           ))}
