@@ -39,7 +39,7 @@ Acesse [http://localhost:3000](http://localhost:3000) no navegador.
 ## Variáveis de ambiente, chaves de API e serviços de IA
 
 - **Variáveis obrigatórias:** **nenhuma**. O projeto não exige arquivo `.env` nem chaves de API para executar ou gerar build no estado atual.
-- **Serviços de Inteligência Artificial:** a aplicação é um front-end institucional em Next.js e **não utiliza serviços ou APIs de IA em tempo de execução** — portanto, não há chaves de API de IA para configurar.
+- **Serviços de Inteligência Artificial:** a aplicação é um front-end institucional em Next.js e **não utiliza serviços ou APIs de IA em tempo de execução** — portanto, não há chaves de API de IA para configurar. O uso de IA ocorreu apenas como apoio no desenvolvimento, registrado em [docs/PROMPTS.md](docs/PROMPTS.md).
 - **Integrações externas atuais (sem API Key):**
   - **Google Fonts:** carregado em tempo de build via `next/font/google`.
   - **Google Maps:** mapa incorporado via `iframe` público em `src/components/CommercialContact.tsx` (sem chave de API).
@@ -92,6 +92,8 @@ PORT=3000 npm run start
 ## Estrutura do projeto
 
 ```text
+├── docs/
+│   └── PROMPTS.md       # Histórico documentado dos prompts utilizados com IA no desenvolvimento
 ├── public/images/       # Logo, fotos de frutas e ícones SVG
 ├── src/
 │   ├── app/             # Layout raiz, página principal e estilos globais
@@ -101,3 +103,7 @@ PORT=3000 npm run start
 ├── next.config.ts       # Configuração do Next.js (Turbopack, React Compiler, Cache Components)
 └── package.json         # Dependências e scripts do projeto
 ```
+
+## Documentação adicional
+
+- [Histórico de prompts (docs/PROMPTS.md)](docs/PROMPTS.md): registro cronológico dos prompts utilizados com o Claude durante o desenvolvimento da landing page, relacionados aos commits do repositório.
