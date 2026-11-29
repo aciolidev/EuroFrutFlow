@@ -1,5 +1,9 @@
 # EuroFrutFlow
 
+<p align="center">
+  <img src="src/app/favicon.ico" alt="Logo EuroFrutFlow" width="100" />
+</p>
+
 Landing page institucional e comercial da **EuroFrut Flow** (Grupo EuroFrut), desenvolvida para a **Tauzor**.
 
 A aplicação apresenta o fluxo operacional, trajetória institucional, padrão de qualidade, catálogo interativo de frutas, atuação em exportação e atendimento comercial, com suporte a internacionalização (**PT / EN / ES**).
