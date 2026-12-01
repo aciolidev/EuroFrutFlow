@@ -188,8 +188,8 @@ export default function ExportSection() {
                   </span>
                 </div>
 
-                {/* Season badge (top-right corner) */}
-                <span className="absolute right-4 top-4 rounded-md bg-[#F39A2F] px-3 py-1.5 text-sm font-bold tracking-wide text-[#44280C] md:text-base">
+                {/* Season badge (bottom-right on phones to avoid covering the tags, top-right from 640px) */}
+                <span className="absolute bottom-4 right-4 sm:bottom-auto sm:top-4 rounded-md bg-[#F39A2F] px-3 py-1.5 text-sm font-bold tracking-wide text-[#44280C] md:text-base">
                   {t.export.season}
                 </span>
               </div>

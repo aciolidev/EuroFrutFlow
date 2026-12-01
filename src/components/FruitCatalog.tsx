@@ -134,12 +134,12 @@ export default function FruitCatalog() {
         {/* Filter buttons.
             The orange pill is a separate element that slides
             from one button to another (layoutId). */}
-        <div className={`${figtree.className} flex flex-wrap justify-center gap-[8px] lg:gap-[20px] font-semibold text-[14px] leading-[20px] lg:text-[21px] lg:leading-[26px]`}>
+        <div className={`${figtree.className} flex flex-wrap justify-center gap-[6px] sm:gap-[8px] lg:gap-[20px] font-semibold text-[13px] sm:text-[14px] leading-[20px] lg:text-[21px] lg:leading-[26px]`}>
           {t.catalog.filters.map((item, i) => (
             <button
               key={i}
               onClick={() => trocarFiltro(i)}
-              className="relative px-[14px] py-[10px] lg:px-[36px] lg:py-[18px] rounded-full bg-white border-2 border-[#E2E8F0] cursor-pointer"
+              className="relative px-[12px] py-[9px] sm:px-[14px] sm:py-[10px] lg:px-[36px] lg:py-[18px] rounded-full bg-white border-2 border-[#E2E8F0] cursor-pointer"
             >
               {/* Sliding orange pill: only rendered inside the selected button.
                   z-10 keeps it above the other buttons while it moves,
@@ -202,7 +202,7 @@ export default function FruitCatalog() {
               The arrows are disabled on the first / last page.
               Always visible, so the row does not jump when the search finds nothing. */}
           {(
-            <nav aria-label={t.catalog.paginationLabel} className={`${figtree.className} flex items-center justify-center gap-[8px] lg:gap-[12px]`}>
+            <nav aria-label={t.catalog.paginationLabel} className={`${figtree.className} ${totalPaginas === 1 ? "hidden sm:flex" : "flex"} items-center justify-center gap-[8px] lg:gap-[12px]`}>
               <button
                 type="button"
                 onClick={() => irParaPagina(paginaAtual - 1)}
@@ -264,7 +264,7 @@ export default function FruitCatalog() {
         <motion.div
           key={`${filtro === FILTRO_EXPORTACAO ? "exportacao" : "todos"}-${paginaAtual}`}
           exit={{ opacity: 0, transition: { duration: 0.2 } }}
-          className="mt-[24px] lg:mt-[32px] grid grid-cols-1 md:grid-cols-2 gap-[16px] lg:grid-cols-[repeat(2,423px)] lg:justify-center lg:gap-[25px] xl:grid-cols-3"
+          className="mt-[24px] lg:mt-[32px] grid grid-cols-2 gap-[10px] sm:grid-cols-1 sm:gap-[16px] lg:grid-cols-[repeat(2,423px)] lg:justify-center lg:gap-[25px] xl:grid-cols-3"
         >
           {produtosNaTela.map((produto, index) => (
             // Card: fades in and slides up when it enters the screen.
@@ -283,10 +283,10 @@ export default function FruitCatalog() {
               // Hover: the card rises 8px
               whileHover={{ y: -8 }}
               transition={{ duration: 0.25 }}
-              className="group flex flex-col h-full p-[16px] pb-[10px] lg:p-[27px] lg:pb-[14px] rounded-[20px] bg-white border-2 border-[#E2E8F0] shadow-sm hover:shadow-xl hover:border-[#F06000]/40 transition-[box-shadow,border-color] duration-300 overflow-hidden"
+              className="group flex flex-col h-full p-[10px] pb-[8px] sm:p-[16px] sm:pb-[10px] lg:p-[27px] lg:pb-[14px] rounded-[20px] bg-white border-2 border-[#E2E8F0] shadow-sm hover:shadow-xl hover:border-[#F06000]/40 transition-[box-shadow,border-color] duration-300 overflow-hidden"
             >
               {/* Photo: the box sets the size and corners, the image fills it */}
-              <div className="relative h-[200px] lg:h-[239px] rounded-[10px] overflow-hidden">
+              <div className="relative h-[100px] sm:h-[200px] lg:h-[239px] rounded-[10px] overflow-hidden">
                 <Image
                   src={`/images/fruits/${produto.imagem}`}
                   alt={produto.imageAlt}
@@ -298,12 +298,12 @@ export default function FruitCatalog() {
 
               {/* Product name: Plus Jakarta Sans Bold (inherited from the section).
                   min-h reserves 2 lines, so short names take the same space as long ones */}
-              <h3 className="mt-[14px] lg:mt-[20px] min-h-[52px] lg:min-h-[62px] font-bold text-[19px] leading-[26px] lg:text-[24px] lg:leading-[31px] text-[#0F172A]">
+              <h3 className="mt-[10px] lg:mt-[20px] sm:min-h-[52px] lg:min-h-[62px] font-bold text-[15px] leading-[20px] sm:text-[19px] sm:leading-[26px] lg:text-[24px] lg:leading-[31px] text-[#0F172A]">
                 {produto.name}
               </h3>
 
               {/* Product details: Inter Regular, gray. Also reserves 2 lines */}
-              <p className={`${inter.className} mt-[4px] max-w-[301px] min-h-[44px] lg:min-h-[62px] font-normal text-[15px] leading-[22px] lg:text-[20px] lg:leading-[31px] text-[#64748B]`}>
+              <p className={`${inter.className} hidden sm:block mt-[4px] max-w-[301px] sm:min-h-[44px] lg:min-h-[62px] font-normal text-[12px] leading-[17px] sm:text-[15px] sm:leading-[22px] lg:text-[20px] lg:leading-[31px] text-[#64748B]`}>
                 {produto.detail}
               </p>
 
@@ -311,8 +311,8 @@ export default function FruitCatalog() {
                   The wrapper's mt-auto pins it to the bottom of the card.
                   whitespace-nowrap keeps it on one line in every card; in the
                   3-column layout (xl) the text is a bit smaller so it always fits. */}
-              <div className="mt-auto pt-[20px] lg:pt-[41px]">
-              <div className={`${inter.className} flex justify-between items-center gap-x-3 whitespace-nowrap pt-[12px] lg:pt-[20px] border-t-2 border-[#F1F5F9] text-[17px] leading-[26px] lg:text-[24px] lg:leading-[37px] xl:text-[20px] xl:leading-[31px]`}>
+              <div className="mt-auto pt-[10px] sm:pt-[20px] lg:pt-[41px]">
+              <div className={`${inter.className} flex flex-col items-start sm:flex-row sm:justify-between sm:items-center gap-x-3 whitespace-nowrap pt-[8px] sm:pt-[12px] lg:pt-[20px] border-t-2 border-[#F1F5F9] text-[13px] leading-[20px] sm:text-[17px] sm:leading-[26px] lg:text-[24px] lg:leading-[37px] xl:text-[20px] xl:leading-[31px]`}>
                 <span className="font-semibold text-[#047857]">{produto.status}</span>
                 {/* The arrow moves right when the card is hovered */}
                 {/* Opens WhatsApp Web in a new tab */}
